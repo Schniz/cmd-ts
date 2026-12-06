@@ -268,6 +268,9 @@ function parseOptionValue(opts: {
 	const delimiterIndex = delimiterToken.index;
 
 	let nextToken = getToken();
+	if (!nextToken && delimiterToken.raw === "=") {
+		nextToken = { type: "char", raw: "", index: delimiterToken.index + 1 };
+	}
 	if (!nextToken) {
 		return;
 	}

@@ -112,12 +112,12 @@ function fullOption<Decoder extends Type<string, any>>(
 			const option = options[0];
 			let rawValue: string;
 			let envPrefix = "";
-			if (option?.value) {
+			if (option?.value !== undefined) {
 				rawValue = option.value.node.raw;
-			} else if (valueFromEnv !== undefined) {
+			} else if (options.length === 0 && valueFromEnv !== undefined) {
 				rawValue = valueFromEnv;
 				envPrefix = `env[${chalk.italic(config.env)}]: `;
-			} else if (defaultValueFn) {
+			} else if (options.length === 0 && defaultValueFn) {
 				try {
 					const defaultValue = defaultValueFn();
 					return Result.ok(defaultValue);
@@ -132,7 +132,7 @@ function fullOption<Decoder extends Type<string, any>>(
 						],
 					});
 				}
-			} else if (onMissingFn) {
+			} else if (options.length === 0 && onMissingFn) {
 				try {
 					const missingValue = await onMissingFn();
 					return Result.ok(missingValue);

@@ -34,6 +34,9 @@ export function tokenize(strings: string[]): Token[] {
 
 	for (const [stringIndex, string] of enumerate(strings)) {
 		const chars = [...string];
+		if (chars.length === 0) {
+			push({ type: "char", raw: "", index: overallIndex });
+		}
 		for (let i = 0; i < chars.length; i++) {
 			if (chars[i] === "-" && chars[i + 1] === "-") {
 				push({ type: "longPrefix", raw: "--", index: overallIndex });
