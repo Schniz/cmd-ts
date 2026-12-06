@@ -1,5 +1,8 @@
 import { type InputOf, type OutputOf, type Type, identity } from "./type";
 
+const numberPattern =
+	/^\s*[+-]?(?:Infinity|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*$/;
+
 /**
  * A number type to be used with `option`
  *
@@ -9,7 +12,7 @@ export const number: Type<string, number> = {
 	async from(str) {
 		const decoded = Number.parseFloat(str);
 
-		if (Number.isNaN(decoded)) {
+		if (Number.isNaN(decoded) || !numberPattern.test(str)) {
 			throw new Error("Not a number");
 		}
 		return decoded;
